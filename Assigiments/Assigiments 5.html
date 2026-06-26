@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Selectors Assignment</title>
+
+    <style>
+        /* Qs2: Align all text to center using universal selector */
+        *{
+            text-align: center;
+        }
+
+        /* Qs1: Set h1 with id "mainTopic" color to blue */
+        #mainTopic{
+            color: blue;
+        }
+
+        /* Qs3: Change font style of all heading tags to Georgia */
+        h1, h2, h3, h4, h5, h6{
+            font-family: Georgia;
+        }
+
+        /* Qs4: Set color of all paragraphs to white and background to cornflowerblue
+           (Without using p selector) */
+        .para{
+            color: white;
+            background-color: cornflowerblue;
+        }
+
+        /* Qs5: Select all buttons inside div */
+        div button{
+            background-color: purple;
+            color: azure;
+        }
+
+
+        /* Qs6: Change button background to yellow and text to blue on hover */
+        button:hover{
+            background-color: yellow;
+            color: blue;
+        }
+
+        /* Qs7: Change the color of every odd numbered paragraph */
+        p:nth-of-type(odd){
+            color: yellow;
+        }
+
+        /* Qs8: Change the first letter of h1 to red */
+        h1::first-letter{
+            color: red;
+        }
+
+        /* Qs9: Change checkbox label color to dark green when checkbox is ticked */
+        input[type="checkbox"]:checked + label{
+            color: darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="mainTopic">Main Topic</h1>
+    <h2>Sub Heading</h2>
+    <p class="para">
+        This is the first paragraph.
+    </p>
+    <p class="para">
+        This is the second paragraph.
+    </p>
+    <div>
+        <button>Button 1</button>
+        <button>Button 2</button>
+    </div>
+    <br>
+    <button>Outside Button</button>
+
+
+    <hr>
+
+
+
+    <h1>Welcome to CSS</h1>
+    <p>Paragraph 1</p>
+    <p>Paragraph 2</p>
+    <p>Paragraph 3</p>
+    <p>Paragraph 4</p>
+    <br>
+    <button>Hover Me</button>
+    <br><br>
+    <input type="checkbox" id="agree">
+    <label for="agree">I agree to the terms and conditions</label>
+
+
+
+    <hr>
+
+
+    
+
+
+
+
+
+
+</body>
+</html>

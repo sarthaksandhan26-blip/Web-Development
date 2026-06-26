@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Chapter 2</title>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
+    }
+
+    body{
+        background:#f1f2f2;
+        color:#2e2e2e;
+    }
+
+    /* Header */
+    header{
+        background:#ffffff;
+        position:sticky;
+        top:0;
+        padding:20px 8%;
+        box-shadow:0 2px 20px rgba(0,0,0,0.08);
+        z-index:100;
+    }
+
+    h1{
+        color:#B92B27;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        font-size:40px;
+    }
+
+    #login,
+    #signup{
+        padding:10px 22px;
+        border:none;
+        border-radius:30px;
+        font-size:15px;
+        font-weight:600;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    #login{
+        background:#f5f5f5;
+        color:#B92B27;
+        margin-left:auto;
+        margin-right:10px;
+    }
+
+    #signup{
+        background:#B92B27;
+        color:white;
+    }
+
+    #login:hover{
+        background:#e6e6e6;
+        transform:translateY(-2px);
+    }
+
+    #signup:hover{
+        background:#9e1f1b;
+        transform:translateY(-2px);
+    }
+
+    /* Search Section */
+    header div{
+        display:flex;
+        justify-content:center;
+        gap:15px;
+        margin-top:25px;
+    }
+
+    input{
+        width:250px;
+        padding:12px 18px;
+        border:1px solid #ddd;
+        border-radius:30px;
+        outline:none;
+        font-size:14px;
+        transition:0.3s;
+    }
+
+    input:focus{
+        border-color:#B92B27;
+        box-shadow:0 0 10px rgba(185,43,39,0.15);
+    }
+
+    /* Navigation */
+    nav{
+        margin-top:25px;
+    }
+
+    nav ul{
+        display:flex;
+        justify-content:center;
+        gap:40px;
+        list-style:none;
+    }
+
+    nav a{
+        text-decoration:none;
+        color:#555;
+        font-weight:500;
+        transition:0.3s;
+    }
+
+    nav a:hover{
+        color:#B92B27;
+    }
+
+    /* Main */
+    main{
+        max-width:850px;
+        margin:40px auto;
+    }
+
+    /* Question Cards */
+    main p,
+    main h3,
+    main span{
+        background:white;
+    }
+
+    main p{
+        padding:25px 30px 10px;
+        border-radius:20px 20px 0 0;
+        font-weight:500;
+    }
+
+    main h3{
+        padding:10px 30px;
+        font-size:25px;
+        line-height:1.5;
+    }
+
+    main span{
+        display:block;
+        padding:20px 30px 25px;
+        border-radius:0 0 20px 20px;
+        margin-bottom:30px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    /* Follow Link */
+    .follow{
+        color:#0f7ae5;
+        text-decoration:none;
+        font-weight:600;
+    }
+
+    .follow:hover{
+        text-decoration:underline;
+    }
+
+    /* Action Buttons */
+    span button{
+        padding:10px 18px;
+        border:none;
+        border-radius:25px;
+        font-weight:600;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    span button:first-child{
+        background:#B92B27;
+        color:white;
+    }
+
+    span button:last-child{
+        background:#f2f2f2;
+        color:#444;
+    }
+
+    span button:hover{
+        transform:translateY(-3px);
+        box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    /* Remove HR */
+    hr{
+        display:none;
+    }
+
+    /* Responsive */
+    @media(max-width:768px){
+
+        h1{
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:10px;
+        }
+
+        header div{
+            flex-direction:column;
+            align-items:center;
+        }
+
+        input{
+            width:90%;
+        }
+
+        nav ul{
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        main{
+            width:92%;
+        }
+
+        main h3{
+            font-size:20px;
+        }
+    }
+    </style>
+    
+</head>
+
+<body>
+
+    <header>
+        <h1 id="mainTitle">
+            Quora
+            <button id="login">Log in</button>
+            <button id="signup">Sign up</button>
+        </h1>
+
+        <div>
+            <input type="text" placeholder="username">
+            <input type="password" placeholder="password">
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="/home">Home</a></li>
+                <li><a href="/following">Following</a></li>
+                <li><a href="/answer">Answer</a></li>
+                <li><a href="/spaces">Spaces</a></li>
+            </ul>
+        </nav>
+
+        <hr>
+    </header>
+
+    <main>
+
+        <p>
+            Adam &nbsp;&nbsp;
+            <a class="follow" href="/adam">Follow /abc</a>
+        </p>
+
+        <h3>What is the highest salary for a SpaceX engineer?</h3>
+
+        <span>
+            <button>+upvote</button>
+            <button>answer</button>
+        </span>
+
+        <hr>
+
+        <p>
+            Bob &nbsp;&nbsp;
+            <a class="follow" href="/bob">Follow xyz</a>
+        </p>
+
+        <h3>What is the syllabus for JEE 2024?</h3>
+
+        <span>
+            <button>+upvote</button>
+            <button>answer</button>
+        </span>
+
+        <hr>
+
+        <p>
+            Catlyn &nbsp;&nbsp;
+            <a class="follow" href="/catlyn">Follow pqr</a>
+        </p>
+
+        <h3>Why is the sky blue?</h3>
+
+        <span>
+            <button>+upvote</button>
+            <button>answer</button>
+        </span>
+
+        <hr>
+
+        <p>
+            Dan &nbsp;&nbsp;
+            <a class="follow" href="/dan">Follow pqr</a>
+        </p>
+
+        <h3>Why is the sky blue?</h3>
+
+        <span>
+            <button>+upvote</button>
+            <button>answer</button>
+        </span>
+
+        <hr>
+
+    </main>
+
+</body>
+</html>

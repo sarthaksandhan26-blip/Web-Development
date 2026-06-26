@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="logo.png">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Spotify - Web Player: Music for everyone</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body{
+            background: #000;
+            color: white;
+            overflow: hidden;
+        }
+
+        a{
+            text-decoration: none;
+            color: white;
+        }
+
+        .main{
+            display: flex;
+            height: calc(100vh - 90px);
+            padding: 8px;
+            gap: 8px;
+        }
+
+        /* Sidebar Styles */
+        .sidebar{
+            width: 340px;
+            background: #000;
+            border-radius: 12px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav{
+            background: #121212;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .nav-option{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 12px 0;
+            opacity: 0.7;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .nav-option:hover{
+            opacity: 1;
+        }
+
+        .nav-option i{
+            font-size: 24px;
+            width: 24px;
+        }
+
+        .nav-option a{
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Library Section */
+        .library{
+            background: #121212;
+            border-radius: 12px;
+            padding: 16px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .library-header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .lib-option{
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.7;
+            cursor: pointer;
+        }
+
+        .lib-option:hover{
+            opacity: 1;
+        }
+
+        .lib-option i{
+            font-size: 24px;
+        }
+
+        .lib-option a{
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .library-icons{
+            display: flex;
+            gap: 20px;
+        }
+
+        .library-icons i{
+            font-size: 20px;
+            opacity: 0.7;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .library-icons i:hover{
+            opacity: 1;
+        }
+
+        /* Boxes in Sidebar */
+        .box{
+            background: #232323;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+
+        .box:last-child{
+            margin-bottom: 0;
+        }
+
+        .box-p1{
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .box-p2{
+            font-size: 14px;
+            opacity: 0.85;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .badge{
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 100px;
+            padding: 12px 24px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .badge:hover{
+            transform: scale(1.05);
+        }
+
+        /* Main Content Area */
+        .main-content{
+            flex: 1;
+            background: #121212;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        /* Top Navigation Bar - Sticky Header */
+        .top-nav{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            position: sticky;
+            top: 0;
+            background: #121212;
+            padding: 10px 0;
+            z-index: 100;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .top-nav.hide{
+            transform: translateY(-100%);
+        }
+
+        .nav-arrows{
+            display: flex;
+            gap: 16px;
+        }
+
+        .nav-arrows i{
+            background: rgba(0,0,0,0.7);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .nav-arrows i:hover{
+            opacity: 1;
+        }
+
+        .top-buttons{
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .premium-btn{
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 100px;
+            padding: 10px 20px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .premium-btn:hover{
+            transform: scale(1.05);
+        }
+
+        .install-btn{
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            border-radius: 100px;
+            padding: 10px 20px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .install-btn:hover{
+            background: rgba(255,255,255,0.2);
+        }
+
+        .user-icon{
+            width: 32px;
+            height: 32px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .user-icon i{
+            font-size: 16px;
+        }
+
+        /* Recently Played Section */
+        .section-title{
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            margin-top: 20px;
+        }
+
+        .cards-container{
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .card{
+            background: #181818;
+            border-radius: 8px;
+            padding: 16px;
+            width: 200px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .card:hover{
+            background: #282828;
+            transform: translateY(-5px);
+        }
+
+        .card-img{
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img.top50{
+            background: linear-gradient(135deg, #450af5 0%, #1db954 100%);
+        }
+
+        .card-img-content{
+            text-align: center;
+            z-index: 2;
+            color: white;
+        }
+
+        .card-img h3{
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-img span{
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        .card-title{
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-desc{
+            font-size: 14px;
+            opacity: 0.7;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Music Player Bar */
+        .music-player{
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 90px;
+            background: #181818;
+            border-top: 1px solid #282828;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 1000;
+        }
+
+        /* Left Section - Now Playing */
+        .player-left{
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 30%;
+            min-width: 180px;
+        }
+
+        .album-art{
+            width: 56px;
+            height: 56px;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #450af5, #1db954);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .album-art img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .song-info{
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .song-title{
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+        }
+
+        .song-title:hover{
+            text-decoration: underline;
+        }
+
+        .artist-name{
+            font-size: 12px;
+            color: #b3b3b3;
+            cursor: pointer;
+        }
+
+        .artist-name:hover{
+            color: white;
+            text-decoration: underline;
+        }
+
+        .player-actions{
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-left: 12px;
+        }
+
+        .player-actions i{
+            font-size: 16px;
+            color: #b3b3b3;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .player-actions i:hover{
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .player-actions i.liked{
+            color: #1db954;
+        }
+
+        /* Center Section - Controls */
+        .player-center{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 40%;
+            max-width: 722px;
+        }
+
+        .player-controls{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .control-btn{
+            background: none;
+            border: none;
+            color: #b3b3b3;
+            cursor: pointer;
+            font-size: 16px;
+            transition: color 0.2s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover{
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .control-btn.active{
+            color: #1db954;
+        }
+
+        .control-btn.play-pause{
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 50%;
+            color: black;
+            font-size: 14px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .control-btn.play-pause:hover{
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .progress-container{
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            font-size: 12px;
+            color: #b3b3b3;
+            font-weight: 500;
+        }
+
+        .progress-bar{
+            flex: 1;
+            height: 4px;
+            background: #4d4d4d;
+            border-radius: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill{
+            height: 100%;
+            background: white;
+            border-radius: 2px;
+            width: 35%;
+            position: relative;
+            transition: width 0.1s;
+        }
+
+        .progress-bar:hover .progress-fill{
+            background: #1db954;
+        }
+
+        .progress-handle{
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .progress-bar:hover .progress-handle{
+            opacity: 1;
+        }
+
+        /* Right Section - Volume & Extra Controls */
+        .player-right{
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            width: 30%;
+            min-width: 180px;
+        }
+
+        .extra-controls{
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .extra-controls i{
+            font-size: 16px;
+            color: #b3b3b3;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .extra-controls i:hover{
+            color: white;
+        }
+
+        .volume-container{
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 120px;
+        }
+
+        .volume-bar{
+            flex: 1;
+            height: 4px;
+            background: #4d4d4d;
+            border-radius: 2px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .volume-fill{
+            height: 100%;
+            background: white;
+            border-radius: 2px;
+            width: 70%;
+        }
+
+        .volume-bar:hover .volume-fill{
+            background: #1db954;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar{
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track{
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb{
+            background: rgba(255,255,255,0.3);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover{
+            background: rgba(255,255,255,0.5);
+        }
+
+        /* Responsive */
+        @media(max-width: 1000px){
+            .sidebar{
+                width: 280px;
+            }
+        }
+
+        @media(max-width: 768px){
+            .player-left, .player-right{
+                display: none;
+            }
+            .player-center{
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <!-- Navigation -->
+        <div class="nav">
+            <div class="nav-option">
+                <i class="fa-solid fa-house"></i>
+                <a href="#">Home</a>
+            </div>
+            <div class="nav-option">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <a href="#">Search</a>
+            </div>
+        </div>
+
+        <!-- Library -->
+        <div class="library">
+            <div class="library-header">
+                <div class="lib-option">
+                    <i class="fa-solid fa-book-open"></i>
+                    <a href="#">Your Library</a>
+                </div>
+                <div class="library-icons">
+                    <i class="fa-solid fa-plus"></i>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <div class="box">
+                <p class="box-p1">Create your first playlist</p>
+                <p class="box-p2">It's easy, we'll help you</p>
+                <button class="badge">Create playlist</button>
+            </div>
+
+            <div class="box">
+                <p class="box-p1">Let's find some podcasts to follow</p>
+                <p class="box-p2">We'll keep you updated on new episodes</p>
+                <button class="badge">Browse podcasts</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Top Navigation -->
+        <div class="top-nav" id="topNav">
+            <div class="nav-arrows">
+                <i class="fa-solid fa-chevron-left"></i>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            <div class="top-buttons">
+                <button class="premium-btn">Explore Premium</button>
+                <button class="install-btn">
+                    <i class="fa-regular fa-circle-down"></i>
+                    Install App
+                </button>
+                <div class="user-icon">
+                    <i class="fa-regular fa-user"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recently Played Section -->
+        <h2 class="section-title">Recently Played</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-img top50">
+                    <div class="card-img-content">
+                        <h3>Top 50</h3>
+                        <span>GLOBAL</span>
+                    </div>
+                </div>
+                <div class="card-title">Top 50 - Global</div>
+                <div class="card-desc">Your daily updates of the most played tracks</div>
+            </div>
+        </div>
+
+        <!-- Trending now near you -->
+        <h2 class="section-title">Trending now near you</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-img top50" style="background: linear-gradient(135deg, #8E2DE2, #4A00E0);">
+                    <div class="card-img-content">
+                        <h3>Top 50</h3>
+                        <span>GLOBAL</span>
+                    </div>
+                </div>
+                <p class="card-title">Top 50 - Global</p>
+                <p class="card-desc">Your daily updates of the most played songs...</p>
+            </div>
+
+            <div class="card">
+                <div class="card-img top50" style="background: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);">
+                    <div class="card-img-content">
+                        <h3>Trending</h3>
+                        <span>INDIA</span>
+                    </div>
+                </div>
+                <p class="card-title">Trending India</p>
+                <p class="card-desc">The hottest tracks in your region.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-img top50" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="card-img-content">
+                        <h3>Daily Mix</h3>
+                        <span>1</span>
+                    </div>
+                </div>
+                <p class="card-title">Daily Mix 1</p>
+                <p class="card-desc">Made for you based on your listening.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-img top50" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <div class="card-img-content">
+                        <h3>New</h3>
+                        <span>RELEASES</span>
+                    </div>
+                </div>
+                <p class="card-title">New Releases</p>
+                <p class="card-desc">Fresh music from your favorite artists.</p>
+            </div>
+        </div>
+
+        <!-- Additional Section for Scrolling Demo -->
+        <h2 class="section-title">Made For You</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-img top50" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <div class="card-img-content">
+                        <h3>Discover</h3>
+                        <span>WEEKLY</span>
+                    </div>
+                </div>
+                <p class="card-title">Discover Weekly</p>
+                <p class="card-desc">Your weekly mixtape of fresh music.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-img top50" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+                    <div class="card-img-content">
+                        <h3>Release</h3>
+                        <span>RADAR</span>
+                    </div>
+                </div>
+                <p class="card-title">Release Radar</p>
+                <p class="card-desc">Catch up on the latest releases.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-img top50" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <div class="card-img-content">
+                        <h3>Daily Mix</h3>
+                        <span>2</span>
+                    </div>
+                </div>
+                <p class="card-title">Daily Mix 2</p>
+                <p class="card-desc">Just for you.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-img top50" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                    <div class="card-img-content">
+                        <h3>Daily Mix</h3>
+                        <span>3</span>
+                    </div>
+                </div>
+                <p class="card-title">Daily Mix 3</p>
+                <p class="card-desc">Just for you.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Music Player -->
+<div class="music-player">
+    <!-- Left Section - Now Playing -->
+    <div class="player-left">
+        <div class="album-art">
+            <i class="fa-solid fa-music" style="font-size: 24px; color: white;"></i>
+        </div>
+        <div class="song-info">
+            <div class="song-title">Daylight</div>
+            <div class="artist-name">David Kushner</div>
+        </div>
+        <div class="player-actions">
+            <i class="fa-regular fa-heart" id="likeBtn"></i>
+            <i class="fa-regular fa-window-maximize"></i>
+        </div>
+    </div>
+
+    <!-- Center Section - Controls -->
+    <div class="player-center">
+        <div class="player-controls">
+            <button class="control-btn" id="shuffleBtn">
+                <i class="fa-solid fa-shuffle"></i>
+            </button>
+            <button class="control-btn">
+                <i class="fa-solid fa-backward-step"></i>
+            </button>
+            <button class="control-btn play-pause" id="playPauseBtn">
+                <i class="fa-solid fa-play"></i>
+            </button>
+            <button class="control-btn">
+                <i class="fa-solid fa-forward-step"></i>
+            </button>
+            <button class="control-btn" id="repeatBtn">
+                <i class="fa-solid fa-repeat"></i>
+            </button>
+        </div>
+        <div class="progress-container">
+            <span class="current-time">1:55</span>
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-fill" id="progressFill">
+                    <div class="progress-handle"></div>
+                </div>
+            </div>
+            <span class="duration">3:33</span>
+        </div>
+    </div>
+
+    <!-- Right Section - Volume & Extra Controls -->
+    <div class="player-right">
+        <div class="extra-controls">
+            <i class="fa-regular fa-circle-play"></i>
+            <i class="fa-solid fa-microphone-lines"></i>
+            <i class="fa-solid fa-list"></i>
+            <i class="fa-solid fa-computer"></i>
+        </div>
+        <div class="volume-container">
+            <i class="fa-solid fa-volume-high"></i>
+            <div class="volume-bar" id="volumeBar">
+                <div class="volume-fill" id="volumeFill"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Header Show/Hide on Scroll
+    const mainContent = document.getElementById('mainContent');
+    const topNav = document.getElementById('topNav');
+    let lastScroll = 0;
+    let headerVisible = true;
+
+    mainContent.addEventListener('scroll', () => {
+        const currentScroll = mainContent.scrollTop;
+        
+        if (currentScroll > lastScroll && currentScroll > 100) {
+            // Scrolling down - hide header
+            topNav.classList.add('hide');
+            headerVisible = false;
+        } else {
+            // Scrolling up - show header
+            topNav.classList.remove('hide');
+            headerVisible = true;
+        }
+        
+        lastScroll = currentScroll;
+    });
+
+    // Play/Pause Toggle
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = playPauseBtn.querySelector('i');
+    let isPlaying = false;
+
+    playPauseBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+            playIcon.classList.remove('fa-play');
+            playIcon.classList.add('fa-pause');
+        } else {
+            playIcon.classList.remove('fa-pause');
+            playIcon.classList.add('fa-play');
+        }
+    });
+
+    // Like Button Toggle
+    const likeBtn = document.getElementById('likeBtn');
+    likeBtn.addEventListener('click', () => {
+        likeBtn.classList.toggle('liked');
+        likeBtn.classList.toggle('fa-solid');
+        likeBtn.classList.toggle('fa-regular');
+    });
+
+    // Shuffle Button Toggle
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    shuffleBtn.addEventListener('click', () => {
+        shuffleBtn.classList.toggle('active');
+    });
+
+    // Repeat Button Toggle
+    const repeatBtn = document.getElementById('repeatBtn');
+    repeatBtn.addEventListener('click', () => {
+        repeatBtn.classList.toggle('active');
+    });
+
+    // Progress Bar Click
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+
+    progressBar.addEventListener('click', (e) => {
+        const rect = progressBar.getBoundingClientRect();
+        const pos = (e.clientX - rect.left) / rect.width;
+        progressFill.style.width = (pos * 100) + '%';
+    });
+
+    // Volume Bar Click
+    const volumeBar = document.getElementById('volumeBar');
+    const volumeFill = document.getElementById('volumeFill');
+
+    volumeBar.addEventListener('click', (e) => {
+        const rect = volumeBar.getBoundingClientRect();
+        const pos = (e.clientX - rect.left) / rect.width;
+        volumeFill.style.width = (pos * 100) + '%';
+    });
+
+    // Simulate Progress
+    let progress = 35;
+    setInterval(() => {
+        if (isPlaying && progress < 100) {
+            progress += 0.1;
+            progressFill.style.width = progress + '%';
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>

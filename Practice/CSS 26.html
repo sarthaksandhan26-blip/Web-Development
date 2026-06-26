@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Cards</title>
+
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+
+                
+
+
+
+                    *{
+                        margin:0;
+                        padding:0;
+                        box-sizing:border-box;
+                        font-family:Arial, sans-serif;
+                    }
+
+                    body{
+                        background:#f2f2f2;
+                        display:flex;
+                        justify-content:center;
+                        align-items:center;
+                        min-height:100vh;
+                    }
+
+                    .container{
+                        display:flex;
+                        gap:30px;
+                        flex-wrap:wrap;
+                    }
+
+                    .card{
+                        width:260px;
+                        background:white;
+                        border:2px solid black;
+                        border-radius:10px;
+                        overflow:hidden;
+                        box-shadow:0 6px 15px rgba(0,0,0,0.3);
+                        transition:0.4s;
+                    }
+
+                    .card:hover{
+                        transform:translateY(-10px);
+                        box-shadow:0 15px 30px rgba(0,0,0,0.4);
+                    }
+
+                    .top{
+                        height:170px;
+                        display:flex;
+                        justify-content:center;
+                        align-items:center;
+                    }
+
+                    .purple{
+                        background:#b35adf;
+                    }
+
+                    .blue{
+                        background:#43c8db;
+                    }
+
+                    .top img{
+                        width:120px;
+                    }
+
+                    .content{
+                        padding:15px;
+                        text-align:center;
+                    }
+
+                    .content h2{
+                        margin-bottom:10px;
+                    }
+
+                    .content p{
+                        font-size:20px;
+                        margin-bottom:15px;
+                    }
+
+                    .social{
+                        display:flex;
+                        justify-content:center;
+                        gap:25px;
+                        margin-bottom:15px;
+                    }
+
+                    .social a{
+                        font-size:32px;
+                        text-decoration:none;
+                        color:#333;
+                        transition:0.3s;
+                    }
+
+                    .social a:hover{
+                        transform:scale(1.2);
+                    }
+
+                    .fa-github:hover{
+                        color:black;
+                    }
+
+                    .fa-linkedin:hover{
+                        color:#0077b5;
+                    }
+
+                    /* Button */
+
+                    .btn{
+                        background:#0077b5;
+                        color:white;
+                        border:none;
+                        padding:10px 20px;
+                        border-radius:25px;
+                        cursor:pointer;
+                        font-size:16px;
+                        font-weight:bold;
+                        transition:0.4s;
+                        box-shadow:0 5px 12px rgba(0,119,181,0.4);
+                    }
+
+                    .btn:hover{
+                        transform:translateY(-3px);
+                        box-shadow:0 10px 20px rgba(0,119,181,0.6);
+                    }
+
+                    .btn:active{
+                        transform:scale(0.95);
+                    }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Card 1 -->
+        <div class="card">
+            <div class="top purple">
+                <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Profile">
+            </div>
+
+            <div class="content">
+                <h2>Rahul Kumar</h2>
+                <p>Data Analyst</p>
+
+                <div class="social">
+                    <a href="https://github.com" target="_blank">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://linkedin.com" target="_blank">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <div class="top blue">
+                <img src="https://cdn-icons-png.flaticon.com/512/6997/6997662.png" alt="Profile">
+            </div>
+
+            <div class="content">
+                <h2>Neha Sharma</h2>
+                <p>Software Engineer</p>
+
+                <div class="social">
+                    <a href="https://github.com" target="_blank">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://linkedin.com" target="_blank">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

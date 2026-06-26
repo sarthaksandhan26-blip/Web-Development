@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Assignment</title>
+    <style>
+        /* Q1: Transition */
+
+        #box1{
+            width:100px;
+            height:100px;
+            background:green;
+
+            transition: width 2s ease-in 0.5s;
+        }
+
+        #box1:hover{
+            width:600px;
+        }
+
+
+        /* Q2: Move and Rotate */
+
+        #box2{
+            width:100px;
+            height:100px;
+            background:red;
+
+            transform: translate(200px, 200px) rotate(90deg);
+        }
+
+
+        /* Q3: Skew */
+
+        #box3{
+            width:100px;
+            height:100px;
+            background:lightblue;
+
+            transform: skewX(20deg);
+        }
+
+
+        /* Q4: Box Shadow */
+
+        #box4{
+            width:100px;
+            height:100px;
+            background:lightgreen;
+
+            box-shadow: 2px 2px 5px green;
+        }
+
+
+        /* Q5: Background Image + Transparency */
+
+        #myPic{
+            width:200px;
+            height:200px;
+
+            background-image: url("https://images.unsplash.com/photo-1500648767791-00dcc994a43d");
+            background-size: cover;
+            background-position: center;
+
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="box1">This is box1</div>
+    <div id="box2">This is box2</div>
+    <div id="box3">This is box3</div>
+    <div id="box4">This is box4</div>
+    <div id="myPic">This is my Pic</div>
+
+</body>
+</html>
