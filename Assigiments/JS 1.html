@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Practice Questions - JS 1</title>
+</head>
+<body>
+
+<h1>JavaScript Practice Questions</h1>
+<p>Open the browser Console (F12) to see the outputs.</p>
+
+<script>
+
+// ==========================================
+// Q1. Check if a number is divisible by 10
+// ==========================================
+
+let num = 50;
+
+if (num % 10 === 0) {
+    console.log("good");
+} else {
+    console.log("bad");
+}
+
+
+// ==========================================
+// Q2. Take user's name and age using prompt
+// ==========================================
+
+let userName = prompt("Enter your name:");
+let age = prompt("Enter your age:");
+
+alert(`${userName} is ${age} years old.`);
+
+
+// ==========================================
+// Q3. Switch Statement - Print Months
+// ==========================================
+
+let quarter = 2;
+
+switch (quarter) {
+    case 1:
+        console.log("January, February, March");
+        break;
+
+    case 2:
+        console.log("April, May, June");
+        break;
+
+    case 3:
+        console.log("July, August, September");
+        break;
+
+    case 4:
+        console.log("October, November, December");
+        break;
+
+    default:
+        console.log("Invalid Quarter");
+}
+
+
+// ==========================================
+// Q4. Golden String
+// ==========================================
+
+let str = "Apple";
+
+if ((str[0] === "A" || str[0] === "a") && str.length > 5) {
+    console.log("Golden String");
+} else {
+    console.log("Not a Golden String");
+}
+
+
+// ==========================================
+// Q5. Largest of 3 Numbers
+// ==========================================
+
+let a = 15;
+let b = 32;
+let c = 28;
+
+if (a >= b && a >= c) {
+    console.log("Largest Number =", a);
+}
+else if (b >= a && b >= c) {
+    console.log("Largest Number =", b);
+}
+else {
+    console.log("Largest Number =", c);
+}
+
+
+// ==========================================
+// Q6. Bonus - Same Last Digit
+// ==========================================
+
+let num1 = 32;
+let num2 = 47852;
+
+if (num1 % 10 === num2 % 10) {
+    console.log("Both numbers have the same last digit.");
+} else {
+    console.log("Both numbers have different last digits.");
+}
+
+</script>
+
+</body>
+</html>
